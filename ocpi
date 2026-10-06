@@ -48,7 +48,7 @@ MODELS_JSON='{
       "api": "openai-completions",
       "apiKey": "omlx",
       "models": [
-        { "id": "quality", "name": "quality", "reasoning": true, "thinkingLevelMap": { "off": "off", "minimal": null, "low": "low", "medium": "medium", "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 150000, "maxTokens": 150000 },
+        { "id": "quality", "name": "quality", "reasoning": true, "thinkingLevelMap": { "off": "null", "minimal": null, "low": "null", "medium": "medium", "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 180000, "maxTokens": 150000 },
         { "id": "uncensored", "name": "uncensored", "reasoning": false, "contextWindow": 262144, "maxTokens": 81920 }
       ]
     }
