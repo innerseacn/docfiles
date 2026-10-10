@@ -34,8 +34,12 @@ OCPI_SETTINGS="$OCDIR/agent/settings.json"
 if [[ -f "$GLOBAL_SETTINGS" ]] && [[ -f "$OCPI_SETTINGS" ]]; then
   GLOBAL_PKGS=$(jq -r '.packages // [] | length > 0' "$GLOBAL_SETTINGS" 2>/dev/null || echo "false")
   if [[ "$GLOBAL_PKGS" == "true" ]]; then
-    # 剔除 ocpi 沙盒禁用的包(2026-09: pi-web-access 联网工具,离线隔离)。字符串/对象形式条目均匹配。
-    jq --slurpfile global "$GLOBAL_SETTINGS" '.packages = (($global[0].packages // []) | map(select((if type == "string" then . else (.source // "") end) != "npm:pi-web-access")))' "$OCPI_SETTINGS" > "$OCPI_SETTINGS.tmp"
+    # ocpi 沙盒禁用包清单(唯一维护点,加包改这里即可)。
+    # pi-web-access: 联网工具(离线隔离)。pi-bansos: bansos provider 插件,模型已被 --models 'omlx/*' 屏蔽,一并剔除。
+    BLOCKED_PKGS='["npm:pi-web-access","npm:pi-bansos"]'
+    jq --slurpfile global "$GLOBAL_SETTINGS" --argjson blocked "$BLOCKED_PKGS" \
+      '.packages = (($global[0].packages // []) | map(select((if type == "string" then . else (.source // "") end) as $src | ($blocked | index($src) | not))))' \
+      "$OCPI_SETTINGS" > "$OCPI_SETTINGS.tmp"
     mv "$OCPI_SETTINGS.tmp" "$OCPI_SETTINGS"
   fi
 fi
@@ -48,7 +52,7 @@ MODELS_JSON='{
       "api": "openai-completions",
       "apiKey": "omlx",
       "models": [
-        { "id": "quality", "name": "quality", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "medium", "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 180000, "maxTokens": 150000 },
+        { "id": "quality", "name": "quality", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": "low", "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 180000, "maxTokens": 150000 },
         { "id": "uncensored", "name": "uncensored", "reasoning": false, "contextWindow": 262144, "maxTokens": 81920 }
       ]
     }
