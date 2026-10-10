@@ -73,4 +73,4 @@ if ! printf '%s\n' "$@" | grep -qxF -- '--models'; then
   set -- --models 'omlx/*' "$@"
 fi
 
-exec pi "$@"
+exec pi --tools +codemode "$@"
