@@ -155,3 +155,6 @@ export PATH="$HOME/.bun/bin:$PATH"
 # Ghidra (brew install ghidra) —— JPype/PyGhidra 与 headless 分析需要
 export GHIDRA_INSTALL_DIR="/opt/homebrew/opt/ghidra/libexec"
 export JAVA_HOME="/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
+
+# bun completions
+[ -s "/Users/innersea/.bun/_bun" ] && source "/Users/innersea/.bun/_bun"
