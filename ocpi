@@ -52,8 +52,9 @@ MODELS_JSON='{
       "api": "openai-completions",
       "apiKey": "omlx",
       "models": [
-        { "id": "quality", "name": "quality", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": "low", "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 180000, "maxTokens": 150000 },
-        { "id": "uncensored", "name": "uncensored", "reasoning": false, "contextWindow": 262144, "maxTokens": 81920 }
+        { "id": "Hemmingway", "name": "Hemmingway", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": "low", "medium": null, "high": null, "xhigh": null }, "input": ["text", "image"], "contextWindow": 262144, "maxTokens": 200000 },
+        { "id": "longterm", "name": "longterm", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 262144, "maxTokens": 200000 },
+        { "id": "ThinkingCap", "name": "ThinkingCap", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 262144, "maxTokens": 200000 }
       ]
     },
     "splash": {
@@ -61,7 +62,7 @@ MODELS_JSON='{
       "api": "openai-completions",
       "apiKey": "local",
       "models": [
-        { "id": "splash", "name": "splash", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": "low", "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 262144, "maxTokens": 200000 }
+        { "id": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-IQ3_S", "name": "gsq-rco", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": "low", "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 262144, "maxTokens": 200000 }
       ]
     }
   }
