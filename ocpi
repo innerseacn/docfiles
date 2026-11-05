@@ -7,6 +7,9 @@ OCDIR="${OCPI_DIR:-$HOME/case/.ocpi}"
 export PI_CODING_AGENT_DIR="$OCDIR/agent"
 export XDG_CONFIG_HOME="$OCDIR"
 export GBRAIN_HOME="$OCDIR"
+export XDG_STATE_HOME="$OCDIR/state"
+export XDG_DATA_HOME="$OCDIR/data"
+export XDG_CACHE_HOME="$OCDIR/cache"
 
 # ===== 离线启动:不更新、不检查版本、不埋点 =====
 export PI_OFFLINE=1
@@ -82,4 +85,4 @@ if ! printf '%s\n' "$@" | grep -qxF -- '--models'; then
   set -- --models 'omlx/*' "$@"
 fi
 
-exec pi --tools +codemode "$@"
+exec bili pi-inline --tools +codemode "$@"
