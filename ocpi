@@ -55,9 +55,7 @@ MODELS_JSON='{
       "api": "openai-completions",
       "apiKey": "omlx",
       "models": [
-        { "id": "ThinkingCap", "name": "ThinkingCap", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 262144, "maxTokens": 200000 },
-        { "id": "Hemmingway", "name": "Hemmingway", "reasoning": true, "thinkingLevelMap": { "off": "off", "minimal": null, "low": "low", "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text"], "contextWindow": 262144, "maxTokens": 200000 },
-        { "id": "longterm", "name": "longterm", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 262144, "maxTokens": 200000 },
+        { "id": "Pi", "name": "Pi", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 262144, "maxTokens": 200000 },
         { "id": "davidau", "name": "davidau", "reasoning": true, "thinkingLevelMap": { "off": "off", "minimal": null, "low": "low", "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 262144, "maxTokens": 200000 }
       ]
     }
