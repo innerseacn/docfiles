@@ -39,7 +39,7 @@ if [[ -f "$GLOBAL_SETTINGS" ]] && [[ -f "$OCPI_SETTINGS" ]]; then
   if [[ "$GLOBAL_PKGS" == "true" ]]; then
     # ocpi 沙盒禁用包清单(唯一维护点,加包改这里即可)。
     # pi-web-access: 联网工具(离线隔离)。pi-bansos: bansos provider 插件,模型已被 --models 'omlx/*' 屏蔽,一并剔除。
-    BLOCKED_PKGS='["npm:pi-web-access","npm:pi-bansos"]'
+    BLOCKED_PKGS='["npm:pi-web-access","npm:pi-bansos","npm:pi-model-manager"]'
     jq --slurpfile global "$GLOBAL_SETTINGS" --argjson blocked "$BLOCKED_PKGS" \
       '.packages = (($global[0].packages // []) | map(select((if type == "string" then . else (.source // "") end) as $src | ($blocked | index($src) | not))))' \
       "$OCPI_SETTINGS" > "$OCPI_SETTINGS.tmp"
@@ -56,6 +56,7 @@ MODELS_JSON='{
       "apiKey": "omlx",
       "models": [
         { "id": "Pi", "name": "Pi", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 262144, "maxTokens": 260000 },
+        { "id": "QFN", "name": "QFN", "reasoning": true, "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 262144, "maxTokens": 260000 },
         { "id": "davidau", "name": "davidau", "reasoning": true, "thinkingLevelMap": { "off": "off", "minimal": null, "low": "low", "medium": null, "high": null, "xhigh": "xhigh" }, "input": ["text", "image"], "contextWindow": 262144, "maxTokens": 260000 }
       ]
     }
