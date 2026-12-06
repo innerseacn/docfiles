@@ -129,7 +129,7 @@ export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
 export FZF_DEFAULT_COMMAND_FOR_FIND_FILE='rg --files --hidden --glob "!.git"'
 export FZF_DEFAULT_OPTS="--layout=reverse --preview 'bat --color=always --style=numbers,changes {}' --preview-window right:50%:wrap"    
 export HF_ENDPOINT=https://hf-mirror.com
-export HF_HUB_DISABLE_XET=1
+# export HF_HUB_DISABLE_XET=1
 export HOMEBREW_NO_ENV_HINTS=1
 export EDITOR=nvim
 
@@ -158,3 +158,24 @@ export JAVA_HOME="/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 
 # bun completions
 [ -s "/Users/innersea/.bun/_bun" ] && source "/Users/innersea/.bun/_bun"
+# oMLX: CLI shim path begin
+case ":$PATH:" in
+  *":$HOME/.omlx/bin:"*) ;;
+  *) export PATH="$HOME/.omlx/bin:$PATH" ;;
+esac
+# oMLX: CLI shim path end
+
+
+# Splash Monitor — port environment
+[ -f "/Users/innersea/.splash_monitor_env" ] && source "/Users/innersea/.splash_monitor_env"
+
+# pnpm
+export PNPM_HOME='/Users/innersea/Library/pnpm'
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+# Homebrew Python 3.14 (unversioned python3/pip3 -> 3.14)
+export PATH="/opt/homebrew/opt/python@3.14/libexec/bin:$PATH"
